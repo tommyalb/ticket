@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmad Syukran — IT Support</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --dark: #0e0c0b;
+    --dark2: #181410;
+    --dark3: #221c17;
+    --surface: #2a211a;
+    --surface2: #332820;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.15);
+    --accent: #c4622d;
+    --accent2: #e07b45;
+    --accent-glow: rgba(196,98,45,0.15);
+    --text: #f0ebe4;
+    --text2: #a89880;
+    --text3: #6b5a4a;
+    --red: #d94040;
+    --green: #3dab6e;
+    --amber: #e0a030;
+    --blue: #4a90d9;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --radius: 8px;
+    --radius-lg: 14px;
+  }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(14,12,11,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-logo {
+    width: 34px;
+    height: 34px;
+    background: var(--accent);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: #fff;
+    letter-spacing: 1px;
+  }
+
+  .nav-name {
+    font-family: var(--font-display);
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: var(--text);
+  }
+
+  .nav-name span { color: var(--accent); }
+
+  .nav-badge {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--text2);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 8px;
+  }
+
+  .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+  .btn-ghost {
+    background: none;
+    border: 1px solid var(--border2);
+    color: var(--text2);
+    padding: 6px 14px;
+    border-radius: var(--radius);
+    font-family: var(--font-body);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-ghost:hover { background: var(--surface); color: var(--text); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    padding: 72px 24px 56px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(196,98,45,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(52px, 10vw, 96px);
+    letter-spacing: 4px;
+    line-height: 0.95;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  .hero h1 span { color: var(--accent); }
+
+  .hero-sub {
+    font-size: 15px;
+    color: var(--text2);
+    max-width: 480px;
+    margin: 16px auto 0;
+    line-height: 1.7;
+  }
+
+  /* ── LAYOUT ── */
+  .layout {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 28px;
+    align-items: start;
+  }
+
+  @media (max-width: 860px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .card-header {
+    padding: 18px 22px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .card-title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: var(--text);
+  }
+
+  .card-body { padding: 22px; }
+
+  /* ── FORM ── */
+  .form-group { margin-bottom: 18px; }
+
+  .form-label {
+    display: block;
+    font-size: 12px;
+    font-family: var(--font-mono);
+    color: var(--text2);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .form-control {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    padding: 10px 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+  }
+
+  .form-control:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(196,98,45,0.15);
+  }
+
+  .form-control::placeholder { color: var(--text3); }
+
+  select.form-control { cursor: pointer; }
+
+  textarea.form-control {
+    resize: vertical;
+    min-height: 110px;
+    line-height: 1.6;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  @media (max-width: 560px) {
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  /* Priority selector */
+  .priority-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .priority-option {
+    position: relative;
+  }
+
+  .priority-option input {
+    position: absolute;
+    opacity: 0;
+    width: 0; height: 0;
+  }
+
+  .priority-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .priority-label:hover {
+    border-color: var(--border2);
+    background: var(--surface2);
+  }
+
+  .priority-option input:checked + .priority-label {
+    border-color: var(--priority-color);
+    background: rgba(var(--priority-rgb), 0.12);
+  }
+
+  .priority-name {
+    font-size: 12px;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    color: var(--text2);
+  }
+
+  .priority-option input:checked + .priority-label .priority-name {
+    color: var(--priority-color);
+  }
+
+  /* Low */
+  .p-low { --priority-color: var(--blue); --priority-rgb: 74,144,217; }
+  /* Med */
+  .p-med { --priority-color: var(--amber); --priority-rgb: 224,160,48; }
+  /* High */
+  .p-high { --priority-color: var(--red); --priority-rgb: 217,64,64; }
+
+  /* Submit */
+  .btn-submit {
+    width: 100%;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    font-family: var(--font-display);
+    font-size: 18px;
+    letter-spacing: 2px;
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 6px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-submit:hover {
+    background: var(--accent2);
+    transform: translateY(-1px);
+  }
+
+  .btn-submit:active { transform: translateY(0); }
+
+  .btn-submit::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.08) 50%, transparent 100%);
+    transform: translateX(-100%);
+    animation: shimmer 3s infinite;
+  }
+
+  @keyframes shimmer {
+    100% { transform: translateX(200%); }
+  }
+
+  /* ── SUCCESS STATE ── */
+  .success-banner {
+    display: none;
+    background: rgba(61,171,110,0.1);
+    border: 1px solid rgba(61,171,110,0.4);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    color: var(--green);
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .success-banner.show { display: block; }
+
+  /* ── QUEUE PANEL ── */
+  .queue-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat-box {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 28px;
+    letter-spacing: 2px;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-num.accent { color: var(--accent); }
+  .stat-num.green { color: var(--green); }
+
+  .stat-label {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* Queue list */
+  .queue-list { padding: 14px 16px; }
+
+  .queue-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .queue-title {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text3);
+  }
+
+  .live-dot {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--green);
+  }
+
+  .live-dot::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 1.5s infinite;
+  }
+
+  /* Ticket row */
+  .ticket-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 12px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    margin-bottom: 8px;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ticket-row.new-ticket {
+    border-color: var(--accent);
+    animation: slideIn 0.5s ease;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .ticket-row:hover { border-color: var(--border2); }
+
+  .ticket-pos {
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: var(--text3);
+    min-width: 32px;
+    text-align: center;
+    line-height: 1;
+  }
+
+  .ticket-pos.you {
+    color: var(--accent);
+  }
+
+  .ticket-info { flex: 1; min-width: 0; }
+
+  .ticket-id {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent2);
+    margin-bottom: 2px;
+  }
+
+  .ticket-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 1px;
+  }
+
+  .ticket-category {
+    font-size: 11px;
+    color: var(--text3);
+  }
+
+  .ticket-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
+  .badge {
+    font-size: 10px;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .badge-high { background: rgba(217,64,64,0.15); color: #e26060; border: 1px solid rgba(217,64,64,0.3); }
+  .badge-med  { background: rgba(224,160,48,0.15); color: #e0b050; border: 1px solid rgba(224,160,48,0.3); }
+  .badge-low  { background: rgba(74,144,217,0.15); color: #70a8e0; border: 1px solid rgba(74,144,217,0.3); }
+
+  .ticket-wait {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text3);
+  }
+
+  .you-marker {
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+
+  /* Avg wait */
+  .avg-wait {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px;
+    background: var(--surface);
+    margin: 12px 16px;
+    border-radius: var(--radius);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text2);
+    border: 1px solid var(--border);
+  }
+
+  .avg-wait strong { color: var(--accent2); }
+
+  /* ETA bar */
+  .eta-bar {
+    margin: 0 16px 16px;
+  }
+
+  .eta-label {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text3);
+    margin-bottom: 6px;
+  }
+
+  .progress-track {
+    height: 4px;
+    background: var(--surface2);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 1s ease;
+  }
+
+  /* ── STATUS TAGS ── */
+  .status-legend {
+    display: flex;
+    gap: 14px;
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--text3);
+  }
+
+  .legend-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 24px;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 1px;
+    margin-top: 20px;
+  }
+
+  footer span { color: var(--accent); }
+
+  /* ── SCROLLBAR ── */
+  .queue-scroll {
+    max-height: 340px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+
+  .queue-scroll::-webkit-scrollbar { width: 4px; }
+  .queue-scroll::-webkit-scrollbar-track { background: transparent; }
+  .queue-scroll::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 2px; }
+
+  /* ── MOBILE NAV ── */
+  @media (max-width: 600px) {
+    .nav-badge { display: none; }
+    .hero h1 { letter-spacing: 2px; }
+    .priority-grid { grid-template-columns: repeat(3, 1fr); }
+    .queue-stats { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ── YOU TAG ── */
+  .you-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    background: var(--accent);
+    color: #fff;
+    padding: 1px 5px;
+    border-radius: 3px;
+    margin-left: 4px;
+    vertical-align: middle;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo">AS</div>
+    <div class="nav-name">Ahmad <span>Syukran</span></div>
+    <span class="nav-badge">IT SUPPORT</span>
+  </div>
+  <div class="nav-actions">
+    <button class="btn-ghost" onclick="scrollToQueue()">View Queue</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <h1>TICKET<br><span>SUBMISSION</span></h1>
+  <p class="hero-sub">Submit your IT issue and track your position in the support queue. We'll get back to you ASAP.</p>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="layout">
+
+  <!-- LEFT: TICKET FORM -->
+  <div class="card" id="ticket-form-card">
+    <div class="card-header">
+      <div class="card-title">SUBMIT TICKET</div>
+      <span class="nav-badge" id="ticket-counter">TKT-0000</span>
+    </div>
+    <div class="card-body">
+      <div class="success-banner" id="success-msg">
+        ✔ Ticket submitted successfully. You've been added to the queue!
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input type="text" class="form-control" id="name" placeholder="e.g. Siti Aminah">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-control" id="email" placeholder="you@company.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Department</label>
+          <select class="form-control" id="dept">
+            <option value="">Select...</option>
+            <option>Engineering</option>
+            <option>Finance</option>
+            <option>HR</option>
+            <option>Marketing</option>
+            <option>Operations</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Category</label>
+        <select class="form-control" id="category">
+          <option value="">Select issue type...</option>
+          <option>🖥️ Hardware / Device</option>
+          <option>🌐 Network / Internet</option>
+          <option>🔐 Password / Access</option>
+          <option>💾 Software / Application</option>
+          <option>📧 Email / Communication</option>
+          <option>🖨️ Printer / Peripheral</option>
+          <option>🛡️ Security / Virus</option>
+          <option>❓ Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Subject</label>
+        <input type="text" class="form-control" id="subject" placeholder="Brief description of your issue">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Details</label>
+        <textarea class="form-control" id="details" placeholder="Describe the issue in detail — include error messages, steps to reproduce, etc."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Priority Level</label>
+        <div class="priority-grid">
+          <label class="priority-option p-low">
+            <input type="radio" name="priority" value="Low" checked>
+            <div class="priority-label">
+              <span class="priority-name">LOW</span>
+            </div>
+          </label>
+          <label class="priority-option p-med">
+            <input type="radio" name="priority" value="Medium">
+            <div class="priority-label">
+              <span class="priority-name">MEDIUM</span>
+            </div>
+          </label>
+          <label class="priority-option p-high">
+            <input type="radio" name="priority" value="High">
+            <div class="priority-label">
+              <span class="priority-name">HIGH</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <button class="btn-submit" onclick="submitTicket()">SUBMIT TICKET →</button>
+    </div>
+  </div>
+
+  <!-- RIGHT: QUEUE PANEL -->
+  <div id="queue-panel">
+    <div class="card" id="queue-card">
+      <div class="card-header">
+        <div class="card-title">LIVE QUEUE</div>
+        <div class="live-dot">LIVE</div>
+      </div>
+
+      <div class="queue-stats">
+        <div class="stat-box">
+          <div class="stat-num accent" id="queue-count">7</div>
+          <div class="stat-label">In Queue</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num green" id="resolved-count">12</div>
+          <div class="stat-label">Resolved Today</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="avg-wait-num">~18</div>
+          <div class="stat-label">Avg Wait (min)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="active-count">2</div>
+          <div class="stat-label">Being Served</div>
+        </div>
+      </div>
+
+      <div class="avg-wait">
+        ⏱ Estimated wait for new tickets: <strong id="new-wait">~18 min</strong>
+      </div>
+
+      <div class="queue-list">
+        <div class="queue-header">
+          <span class="queue-title">Current Tickets</span>
+          <span class="live-dot">Updating</span>
+        </div>
+        <div class="queue-scroll" id="queue-scroll">
+          <!-- tickets injected here -->
+        </div>
+      </div>
+
+      <div class="eta-bar">
+        <div class="eta-label">
+          <span>Queue Progress Today</span>
+          <span id="pct-label">63%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width: 63%;"></div>
+        </div>
+      </div>
+
+      <div class="status-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div> Being Served</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--amber)"></div> In Queue</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div> Your Ticket</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Powered by <span>AHMAD SYUKRAN</span> IT Support &nbsp;·&nbsp; &copy; 2026
+</footer>
+
+<script>
+const initialTickets = [
+  { id: 'TKT-0091', name: 'Haziq Rahman', cat: 'Network / Internet', priority: 'High', mins: 32, status: 'serving' },
+  { id: 'TKT-0092', name: 'Nurul Aini', cat: 'Password / Access', priority: 'Medium', mins: 28, status: 'serving' },
+  { id: 'TKT-0093', name: 'Farhan Zulkifli', cat: 'Software / Application', priority: 'Medium', mins: 21, status: 'queued' },
+  { id: 'TKT-0094', name: 'Siti Hafizah', cat: 'Hardware / Device', priority: 'Low', mins: 18, status: 'queued' },
+  { id: 'TKT-0095', name: 'Azrul Nizam', cat: 'Printer / Peripheral', priority: 'Low', mins: 14, status: 'queued' },
+  { id: 'TKT-0096', name: 'Melissa Kong', cat: 'Email / Communication', priority: 'Medium', mins: 9, status: 'queued' },
+  { id: 'TKT-0097', name: 'Danial Hakim', cat: 'Security / Virus', priority: 'High', mins: 4, status: 'queued' },
+];
+
+let tickets = [...initialTickets];
+let userTicket = null;
+let ticketNum = 97;
+let resolvedCount = 12;
+
+function getNextTicketId() {
+  ticketNum++;
+  return 'TKT-0' + ticketNum;
+}
+
+function renderQueue() {
+  const container = document.getElementById('queue-scroll');
+  container.innerHTML = '';
+
+  tickets.forEach((t, i) => {
+    const pos = i + 1;
+    const isUser = userTicket && t.id === userTicket.id;
+    const badgeClass = t.priority === 'High' ? 'badge-high' : t.priority === 'Medium' ? 'badge-med' : 'badge-low';
+    const statusColor = t.status === 'serving' ? 'var(--green)' : (isUser ? 'var(--accent)' : 'var(--amber)');
+
+    const div = document.createElement('div');
+    div.className = 'ticket-row' + (isUser ? ' new-ticket' : '');
+    div.innerHTML = `
+      ${isUser ? '<div class="you-marker"></div>' : ''}
+      <div class="ticket-pos ${isUser ? 'you' : ''}">${pos}</div>
+      <div class="ticket-info">
+        <div class="ticket-id">${t.id}</div>
+        <div class="ticket-name">${t.name}${isUser ? '<span class="you-tag">YOU</span>' : ''}</div>
+        <div class="ticket-category">${t.cat}</div>
+      </div>
+      <div class="ticket-right">
+        <span class="badge ${badgeClass}">${t.priority}</span>
+        <div class="ticket-wait" style="color:${statusColor}">
+          ${t.status === 'serving' ? '● Serving' : t.mins + 'm ago'}
+        </div>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+
+  document.getElementById('queue-count').textContent = tickets.filter(t => t.status === 'queued').length;
+  document.getElementById('active-count').textContent = tickets.filter(t => t.status === 'serving').length;
+  document.getElementById('resolved-count').textContent = resolvedCount;
+
+  const queueLen = tickets.filter(t => t.status === 'queued').length;
+  const waitMin = queueLen * 4;
+  document.getElementById('avg-wait-num').textContent = '~' + Math.max(5, waitMin);
+  document.getElementById('new-wait').textContent = '~' + Math.max(5, waitMin + 2) + ' min';
+
+  const total = resolvedCount + tickets.length;
+  const pct = Math.round((resolvedCount / total) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('pct-label').textContent = pct + '%';
+
+  if (userTicket) {
+    const pos = tickets.findIndex(t => t.id === userTicket.id) + 1;
+    if (pos > 0) {
+      const eta = (pos - tickets.filter(t => t.status === 'serving').length) * 4;
+      document.getElementById('new-wait').textContent = '~' + Math.max(2, eta) + ' min (your ticket)';
+    }
+  }
+}
+
+function validateForm() {
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const dept = document.getElementById('dept').value;
+  const cat = document.getElementById('category').value;
+  const subj = document.getElementById('subject').value.trim();
+  const details = document.getElementById('details').value.trim();
+
+  if (!name) { alert('Please enter your name.'); return false; }
+  if (!email || !email.includes('@')) { alert('Please enter a valid email.'); return false; }
+  if (!dept) { alert('Please select your department.'); return false; }
+  if (!cat) { alert('Please select an issue category.'); return false; }
+  if (!subj) { alert('Please enter a subject.'); return false; }
+  if (details.length < 10) { alert('Please describe your issue in more detail.'); return false; }
+  return true;
+}
+
+function submitTicket() {
+  if (!validateForm()) return;
+
+  const name = document.getElementById('name').value.trim();
+  const cat = document.getElementById('category').value.replace(/^[^\s]+ /, '');
+  const priority = document.querySelector('input[name="priority"]:checked').value;
+  const id = getNextTicketId();
+
+  userTicket = { id, name, cat, priority, mins: 0, status: 'queued' };
+  tickets.push(userTicket);
+
+  document.getElementById('ticket-counter').textContent = id;
+  document.getElementById('success-msg').classList.add('show');
+
+  document.getElementById('name').value = '';
+  document.getElementById('email').value = '';
+  document.getElementById('dept').value = '';
+  document.getElementById('category').value = '';
+  document.getElementById('subject').value = '';
+  document.getElementById('details').value = '';
+
+  renderQueue();
+
+  setTimeout(() => scrollToQueue(), 400);
+}
+
+function scrollToQueue() {
+  document.getElementById('queue-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* Simulate queue movement */
+setInterval(() => {
+  if (tickets.length === 0) return;
+  tickets.forEach(t => { if (t.status === 'queued') t.mins++; });
+  const serving = tickets.filter(t => t.status === 'serving');
+  if (serving.length > 0 && Math.random() > 0.6) {
+    const done = serving[Math.floor(Math.random() * serving.length)];
+    tickets = tickets.filter(t => t.id !== done.id);
+    resolvedCount++;
+    const queued = tickets.filter(t => t.status === 'queued');
+    if (queued.length > 0) queued[0].status = 'serving';
+  }
+  renderQueue();
+}, 8000);
+
+/* Initial render */
+document.getElementById('ticket-counter').textContent = 'TKT-0' + (ticketNum + 1);
+renderQueue();
+</script>
+</body>
+</html>
